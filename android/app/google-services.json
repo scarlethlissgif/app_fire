@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "312896838579",
+    "firebase_url": "https://appflutter-f1354-default-rtdb.firebaseio.com",
+    "project_id": "appflutter-f1354",
+    "storage_bucket": "appflutter-f1354.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:312896838579:android:568758f642fda57d1e49c6",
+        "android_client_info": {
+          "package_name": "com.example.app_frie"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBD1JXR4ut8IenWsOmPsdzFDAXTM6w6Ic0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
