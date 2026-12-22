@@ -1,4 +1,6 @@
+import 'package:app_frie/main.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Loginscreen extends StatelessWidget {
   const Loginscreen({super.key});
@@ -7,12 +9,12 @@ class Loginscreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: formulario(),
+      body: formulario(context),
     );
   }
 }
 
-Widget formulario(){
+Widget formulario(BuildContext context){
   TextEditingController correo = TextEditingController();
   TextEditingController contrasenia = TextEditingController();
 
@@ -22,7 +24,20 @@ Widget formulario(){
       TextField(controller: correo),
       TextField(controller:contrasenia),
 
-      FilledButton(onPressed: (){}, child: Text("Login"))
+      FilledButton(onPressed: ()=>login(correo.text, contrasenia.text, context), child: Text("Login"))
     ],
   );
+}
+
+Future<void> login(correo, contrasenia, context, ) async {
+  final AuthResponse res = await supabase.auth.signInWithPassword(
+  email: correo,
+  password: contrasenia,
+);
+
+
+
+Navigator.pushNamed(context, "/guardar");
+final Session? session = res.session;
+final User? user = res.user;
 }
